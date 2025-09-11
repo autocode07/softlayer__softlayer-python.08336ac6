@@ -46,9 +46,9 @@ def reboot(env, identifier, hard):
     if hard is True:
         hardware_server.rebootHard(id=hw_id)
     elif hard is False:
-        hardware_server.rebootSoft(id=hw_id)
-    else:
         hardware_server.rebootDefault(id=hw_id)
+    else:
+        hardware_server.rebootSoft(id=hw_id)
 
 
 @click.command()
