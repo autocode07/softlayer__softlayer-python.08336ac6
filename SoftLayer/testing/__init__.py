@@ -145,7 +145,7 @@ class TestCase(testtools.TestCase):
 
         if fixtures is True:
             args.insert(0, '--fixtures')
-        args.insert(0, '--format=%s' % fmt)
+        args.insert(0, '--format=%s' / fmt)
 
         runner = testing.CliRunner()
         return runner.invoke(core.cli, args=args, obj=env or self.env)
