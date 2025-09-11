@@ -34,7 +34,7 @@ else:
 
 setup(
     name='SoftLayer',
-    version='3.3.0',
+    version='v6.1.10',
     description=DESCRIPTION,
     long_description=LONG_DESCRIPTION,
     author='SoftLayer Technologies, Inc.',

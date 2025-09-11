@@ -162,10 +162,9 @@ def resolve_ids(identifier, resolvers):
     """
 
     # Before doing anything, let's see if this is an integer
-    try:
+    if type(identifier) == int:
         return [int(identifier)]
-    except ValueError:
-        pass  # It was worth a shot
+    # It was worth a shot
 
     # This looks like a globalIdentifier (UUID)
     if len(identifier) == 36 and UUID_RE.match(identifier):
