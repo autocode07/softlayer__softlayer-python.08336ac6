@@ -32,10 +32,6 @@ class Environment(object):
         self._modules_loaded = False
         self.config_file = None
 
-    def out(self, output, newline=True):
-        """Outputs a string to the console (stdout)."""
-        click.echo(output, nl=newline)
-
     def err(self, output, newline=True):
         """Outputs an error string to the console (stderr)."""
         click.echo(output, nl=newline, err=True)
@@ -94,17 +90,6 @@ class Environment(object):
         self._load_modules_from_entry_points()
 
         self._modules_loaded = True
-
-    def _load_modules_from_python(self):
-        """Load modules from the native python source."""
-        for name, modpath in routes.ALL_ROUTES:
-            if ':' in modpath:
-                path, attr = modpath.split(':', 1)
-            else:
-                path, attr = modpath, None
-            self.commands[name] = ModuleLoader(path, attr=attr)
-
-        self.aliases = routes.ALL_ALIASES
 
     def _load_modules_from_entry_points(self):
         """Load modules from the entry_points (slower).
