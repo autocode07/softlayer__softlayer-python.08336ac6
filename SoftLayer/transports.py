@@ -230,11 +230,6 @@ class FixtureTransport(object):
         except ImportError:
             raise NotImplementedError('%s fixture is not implemented'
                                       % call.service)
-        try:
-            return getattr(module, call.method)
-        except AttributeError:
-            raise NotImplementedError('%s::%s fixture is not implemented'
-                                      % (call.service, call.method))
 
 
 def _proxies_dict(proxy):
