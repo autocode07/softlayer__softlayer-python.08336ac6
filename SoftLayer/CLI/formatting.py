@@ -65,7 +65,8 @@ def format_output(data, fmt='table'):  # pylint: disable=R0911,R0912
         return format_output(listing(output, separator=os.linesep))
 
     # fallback, convert this odd object to a string
-    return data
+    # print(f"Casting this to string {data}")
+    return str(data)
 
 
 def format_prettytable(table):
