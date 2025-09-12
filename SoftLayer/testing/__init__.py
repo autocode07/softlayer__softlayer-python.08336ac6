@@ -115,19 +115,6 @@ class TestCase(testtools.TestCase):
         return [call for call in self.mocks.calls
                 if all(cond(call) for cond in conditions)]
 
-    def assert_called_with(self, service, method, **props):
-        """Used to assert that API calls were called with given properties.
-
-        Props are properties of the given transport.Request object.
-        """
-
-        for call in self.calls(service, method):
-            if call_has_props(call, props):
-                return
-
-        raise AssertionError('%s::%s was not called with given properties: %s'
-                             % (service, method, props))
-
     def set_mock(self, service, method):
         """Set and return mock on the current client."""
         return self.mocks.set_mock(service, method)
